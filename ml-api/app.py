@@ -1,16 +1,19 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import tf_keras as keras
+from tensorflow import keras
 from PIL import Image
 import numpy as np
 import io
+import os
 
 app = Flask(__name__)
 CORS(app)
 
-# Real model load karo
-print("🔄 Model load ho raha hai...")
-model = keras.models.load_model('pneumonia_model.h5')
+MODEL_PATH = os.path.join(os.path.dirname(__file__), 'pneumonia_model.h5')
+
+# Real model load
+print("🔄 Model loading Running...")
+model = keras.models.load_model(MODEL_PATH)
 print("✅ Model loaded successfully!")
 
 def preprocess_image(image_bytes):

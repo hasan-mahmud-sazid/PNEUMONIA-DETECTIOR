@@ -1,10 +1,10 @@
-const express = require('express');
-const cors = require('cors');
-const multer = require('multer');
-const axios = require('axios');
-const FormData = require('form-data');
-const { GoogleGenerativeAI } = require('@google/generative-ai');
-require('dotenv').config();
+const express = require("express");
+const cors = require("cors");
+const multer = require("multer");
+const axios = require("axios");
+const FormData = require("form-data");
+const { GoogleGenerativeAI } = require("@google/generative-ai");
+require("dotenv").config();
 
 const app = express();
 app.use(cors());
@@ -18,32 +18,31 @@ const upload = multer({ storage });
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 // ✅ Health check
-app.get('/health', (req, res) => {
-  res.json({ status: 'Node backend is running!' });
+app.get("/health", (req, res) => {
+  res.json({ status: "Node backend is running!" });
 });
 
 // ✅ Main predict route
-app.post('/api/predict', upload.single('image'), async (req, res) => {
+app.post("/api/predict", upload.single("image"), async (req, res) => {
   try {
     // Step 1: Image ko Flask ML API pe bhejo
     const formData = new FormData();
-    formData.append('image', req.file.buffer, {
+    formData.append("image", req.file.buffer, {
       filename: req.file.originalname,
       contentType: req.file.mimetype,
     });
 
-    const mlResponse = await axios.post(
-      `${process.env.ML_API_URL}/predict`,
-      formData,
-      { headers: formData.getHeaders() }
-    );
+    const mlBaseUrl = process.env.ML_API_URL || "http://localhost:5001";
+    const mlResponse = await axios.post(`${mlBaseUrl}/predict`, formData, {
+      headers: formData.getHeaders(),
+    });
 
     const { result, confidence } = mlResponse.data;
 
     // Step 2: Agar Pneumonia hai toh Gemini se suggestions lo
     let suggestions = null;
 
-    if (result === 'PNEUMONIA') {
+    if (result === "PNEUMONIA") {
       suggestions = `
     1. WHAT IS PNEUMONIA: 
        Lungs mein infection jo breathing mushkil kar deta hai. Yeh bacterial, viral ya fungal ho sakta hai.
@@ -87,10 +86,9 @@ app.post('/api/predict', upload.single('image'), async (req, res) => {
       confidence,
       suggestions,
     });
-
   } catch (error) {
-    console.error('Error:', error.message);
-    res.status(500).json({ error: 'Kuch gadbad ho gayi!' });
+    console.error("Error:", error.message);
+    res.status(500).json({ error: "Kuch gadbad ho gayi!" });
   }
 });
 
