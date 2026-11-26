@@ -86,14 +86,6 @@ Implemented using Flask and TensorFlow, the ML API loads the trained deep learni
 
 ---
 
-## Installation
-
-### Clone Repository
-
-```bash
-git clone https://github.com/AdarshNayak1311/Pneumonia-Detector.git
-```
-
 ### Frontend Setup
 
 ```bash
@@ -168,11 +160,3 @@ Confidence Score: 79.08%
 
 Developed as part of the MCA Major Project
 Team size: 3 members
-
-## Author
-
-Adarsh Nayak
-
-Master of Computer Applications (MCA)
-
-Passionate about Artificial Intelligence, Machine Learning, Deep Learning, and Full-Stack Development.
